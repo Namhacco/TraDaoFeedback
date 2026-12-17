@@ -65,7 +65,7 @@
     }
 
     if (!generalNote) {
-      errors.generalNote = 'Vui lòng chia sẻ ý kiến hoặc trải nghiệm của bạn.';
+      errors.generalNote = 'Góp ý về chất lượng dịch vụ.';
     } else if (generalNote.length < 5) {
       errors.generalNote = 'Nội dung góp ý cần ít nhất 5 ký tự.';
     } else if (generalNote.length > 2000) {
