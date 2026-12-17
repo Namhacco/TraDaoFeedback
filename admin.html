@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Quản Trị Góp Ý – TRÀ ĐÀO THUỐC LÁ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <main class="page-shell page-shell--wide">
+    <!-- Header Quản trị -->
+    <header class="glass-card glass-card--hero">
+      <div class="hero-inner">
+        <div class="hero-brand-row">
+          <img src="assets/logo-stamp.svg" alt="Logo tem giấy TRÀ ĐÀO THUỐC LÁ" class="hero-stamp" width="76" height="97" />
+          <div class="hero-copy">
+            <span class="brand-eyebrow">TRÀ ĐÀO THUỐC LÁ • QUẢN TRỊ</span>
+            <h1 class="hero-title">QUẢN LÝ PHẢN HỒI KHÁCH HÀNG</h1>
+            <p class="hero-subtitle">Theo dõi góp ý, phát hiện vấn đề nhân sự và đánh dấu trạng thái xử lý.</p>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn-secondary" hidden>Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- MÀN HÌNH ĐĂNG NHẬP QUẢN TRỊ (Xác thực thực sự qua Google Apps Script) -->
+    <section id="loginCard" class="glass-card" style="max-width: 460px; width: 100%; margin: 12px auto;">
+      <div class="section-head">
+        <h2 class="section-title">ĐĂNG NHẬP QUẢN TRỊ</h2>
+      </div>
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="adminUsername" class="field-label">Tài khoản</label>
+          <input id="adminUsername" type="text" class="glass-input" required autocomplete="username" placeholder="Nhập tài khoản quản trị" />
+        </div>
+        <div class="field">
+          <label for="adminPassword" class="field-label">Mật khẩu</label>
+          <input id="adminPassword" type="password" class="glass-input" required autocomplete="current-password" placeholder="Nhập mật khẩu" />
+        </div>
+        <div id="loginError" class="status-banner" hidden></div>
+        <button id="loginSubmitBtn" type="submit" class="btn-submit">ĐĂNG NHẬP</button>
+      </form>
+      <p class="privacy-note">
+        Xác thực được kiểm tra trực tiếp trên máy chủ Google Apps Script bằng mã băm mật khẩu lưu trong Script Properties.
+      </p>
+    </section>
+
+    <!-- BẢNG ĐIỀU KHIỂN QUẢN TRỊ -->
+    <div id="dashboardView" class="form-grid" hidden>
+      <!-- KPI Cards -->
+      <section class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">TỔNG QUAN PHẢN HỒI</h2>
+          <button id="refreshBtn" type="button" class="btn-secondary">Làm mới dữ liệu</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng số lượt góp ý</div>
+            <div id="kpiTotal" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đang chờ xử lý</div>
+            <div id="kpiPending" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đã xử lý</div>
+            <div id="kpiDone" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cần liên hệ lại</div>
+            <div id="kpiContact" class="kpi-value">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Biểu đồ thống kê theo ngày -->
+      <section class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">BIỂU ĐỒ GÓP Ý 7 NGÀY GẦN NHẤT</h2>
+        </div>
+        <canvas id="trendChart" class="chart-canvas" height="220"></canvas>
+      </section>
+
+      <!-- Bộ lọc & Tìm kiếm -->
+      <section class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">LỌC &amp; TÌM KIẾM</h2>
+          <span id="resultCount" class="timestamp-pill">0 kết quả</span>
+        </div>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="searchInput" class="field-label">Tìm theo tên / SĐT / nội dung</label>
+            <input id="searchInput" type="search" class="glass-input" placeholder="Nhập tên hoặc số điện thoại..." />
+          </div>
+          <div class="field">
+            <label for="statusFilter" class="field-label">Trạng thái</label>
+            <select id="statusFilter" class="glass-select">
+              <option value="all">Tất cả</option>
+              <option value="pending">Chờ xử lý</option>
+              <option value="done">Đã xử lý</option>
+              <option value="contact">Cần liên hệ lại</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fromDate" class="field-label">Từ ngày</label>
+            <input id="fromDate" type="date" class="glass-input" />
+          </div>
+          <div class="field">
+            <label for="toDate" class="field-label">Đến ngày</label>
+            <input id="toDate" type="date" class="glass-input" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Danh sách phản hồi -->
+      <section class="glass-card">
+        <div class="section-head">
+          <h2 class="section-title">DANH SÁCH GÓP Ý</h2>
+        </div>
+        <div id="adminAlert" class="status-banner" hidden></div>
+        <div id="feedbackList" class="feedback-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

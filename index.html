@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#580009" />
+  <title>TRÀ ĐÀO THUỐC LÁ – Góp Ý Trải Nghiệm Khách Hàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <main class="page-shell">
+    <!-- KHU VỰC 1 – HEADER -->
+    <header class="glass-card glass-card--hero">
+      <div class="hero-inner">
+        <div class="hero-brand-row">
+          <img
+            src="assets/logo-stamp.svg"
+            alt="Logo tem giấy TRÀ ĐÀO THUỐC LÁ"
+            class="hero-stamp"
+            width="94"
+            height="120"
+          />
+          <div class="hero-copy">
+            <span class="brand-eyebrow">TRÀ ĐÀO THUỐC LÁ</span>
+            <h1 class="hero-title">Ý KIẾN CỦA BẠN RẤT QUAN TRỌNG</h1>
+            <p class="hero-subtitle">
+              Cảm ơn bạn đã ghé thăm quán!<br />
+              Mỗi góp ý của bạn là động lực để chúng tôi phục vụ tốt hơn.
+            </p>
+          </div>
+        </div>
+        <img
+          src="assets/logo-stool.svg"
+          alt="Minh họa ly nước và ghế nhựa"
+          class="hero-stool"
+          width="88"
+          height="79"
+        />
+      </div>
+    </header>
+
+    <!-- FORM ĐÁNH GIÁ & GÓP Ý -->
+    <form id="feedbackForm" novalidate class="form-grid" autocomplete="on">
+      <div class="hp-field" aria-hidden="true">
+        <label for="websiteField">Website</label>
+        <input id="websiteField" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <!-- KHU VỰC 2 – THÔNG TIN KHÁCH HÀNG -->
+      <section class="glass-card" aria-labelledby="heading-customer">
+        <div class="section-head">
+          <h2 id="heading-customer" class="section-title">THÔNG TIN KHÁCH HÀNG</h2>
+          <span id="liveTimestamp" class="timestamp-pill" title="Thời gian hệ thống tự động ghi nhận">--:--</span>
+        </div>
+
+        <div class="form-grid form-grid--2col">
+          <div class="field">
+            <label for="customerName" class="field-label">
+              Họ và tên <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="customerName"
+              name="name"
+              type="text"
+              class="glass-input"
+              placeholder="Ví dụ: Nguyễn Văn A"
+              maxlength="100"
+              required
+              autocomplete="name"
+            />
+            <span id="errorName" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label for="customerPhone" class="field-label">
+              Số điện thoại <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="customerPhone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              class="glass-input"
+              placeholder="Ví dụ: 0901 234 567"
+              maxlength="16"
+              required
+              autocomplete="tel"
+            />
+            <span id="errorPhone" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <p class="privacy-note">
+          <strong>Bảo mật thông tin:</strong> Họ tên và số điện thoại chỉ dùng để ghi nhận phản hồi chất lượng dịch vụ. Quán chỉ liên hệ lại khi bạn chọn đồng ý ở mục bên dưới và tuyệt đối không chia sẻ dữ liệu cho bên thứ ba.
+        </p>
+      </section>
+
+      <!-- KHU VỰC 3 – Ý KIẾN ĐÓNG GÓP & LIÊN HỆ LẠI -->
+      <section class="glass-card" aria-labelledby="heading-general-feedback">
+        <div class="section-head">
+          <h2 id="heading-general-feedback" class="section-title">Ý KIẾN ĐÓNG GÓP</h2>
+        </div>
+
+        <div class="field">
+          <label for="generalNote" class="field-label">
+            Ý kiến và trải nghiệm của bạn tại quán <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id="generalNote"
+            name="generalNote"
+            class="glass-textarea"
+            rows="4"
+            maxlength="2000"
+            required
+            placeholder="Hãy chia sẻ trải nghiệm của bạn. Chúng tôi luôn lắng nghe và trân trọng mọi ý kiến..."
+          ></textarea>
+          <span id="errorGeneralNote" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="conditional-panel" style="margin-top: 14px;">
+          <div class="question-block">
+            <p class="question-label">Bạn có muốn quán liên hệ lại không?</p>
+            <div class="segmented-row" role="group" aria-label="Yêu cầu quán liên hệ lại">
+              <button type="button" class="seg-btn" data-contact-choice="Có" aria-pressed="false">Có</button>
+              <button type="button" class="seg-btn" data-contact-choice="Không" aria-pressed="true">Không</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="formAlert" class="status-banner" role="alert" hidden></div>
+
+      <!-- KHU VỰC 4 – GỬI GÓP Ý -->
+      <section class="glass-card" style="padding: 14px;">
+        <button id="submitBtn" type="submit" class="btn-submit">
+          <span id="submitBtnText">GỬI GÓP Ý</span>
+        </button>
+      </section>
+    </form>
+
+    <!-- MÀN HÌNH CẢM ƠN -->
+    <section id="thankYouCard" class="glass-card thank-you-card" hidden aria-live="polite">
+      <img
+        src="assets/logo-stamp.svg"
+        alt="Logo tem giấy TRÀ ĐÀO THUỐC LÁ"
+        width="84"
+        height="108"
+      />
+      <h2 class="thank-you-title">CẢM ƠN BẠN!</h2>
+      <p class="thank-you-text">
+        Cảm ơn bạn đã dành thời gian đánh giá.<br />
+        Ý kiến của bạn giúp chúng tôi hoàn thiện mỗi ngày.
+      </p>
+      <div id="savedFeedbackId" class="feedback-id-badge" hidden></div>
+      <div class="stool-emblem">
+        <img
+          src="assets/logo-stool.svg"
+          alt="Minh họa ly nước và ghế nhựa"
+          width="74"
+          height="66"
+        />
+      </div>
+      <button id="resetFormBtn" type="button" class="btn-secondary">
+        Gửi lại đánh giá mới
+      </button>
+    </section>
+
+    <footer class="site-footer">
+      TRÀ ĐÀO THUỐC LÁ • Hệ thống ghi nhận góp ý khách hàng tại bàn
+    </footer>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>
